@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ежедневная Сказка</title>
+    <meta
+      name="description"
+      content="Читайте новую сказку для детей каждый день! Удобный сервис с ночным режимом для чтения перед сном."
+    />
+    <meta
+      name="keywords"
+      content="сказки, сказки для детей, сказки на ночь, читать онлайн, сказки 0-3, сказки 3-7, сказки 7-12"
+    />
+    <meta name="author" content="Владислав Згонник" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="icon" href="images/favicon.ico" />
+
+    <meta
+      property="og:title"
+      content="Ежедневная Сказка — Новая история каждый день"
+    />
+    <meta
+      property="og:description"
+      content="Бесплатные сказки для детей с разделением по возрасту. Заходите каждый день за новой историей!"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./images/favicon.ico" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+    <style>
+      body {
+        transition: background-color 0.3s, color 0.3s;
+      }
+    </style>
+  </head>
+  <body class="bg-[#fdfbf7] text-gray-800 min-h-screen flex flex-col">
+    <header class="p-6">
+      <div class="max-w-4xl mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <img src="./images/book.webp" alt="book" class="w-10 h-10" />
+          <h1
+            class="text-2xl font-bold font-serif tracking-tight dark:text-gray-300"
+          >
+            Ежедневная Сказка
+          </h1>
+        </div>
+
+        <button
+          id="theme-toggle"
+          class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+        >
+          <img
+            src="./images/moon.webp"
+            alt="moon"
+            class="w-6 h-6 block dark:hidden"
+          />
+          <img
+            src="./images/sun.webp"
+            alt="moon"
+            class="w-6 h-6 hidden dark:block text-yellow-400"
+          />
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-grow max-w-3xl mx-auto w-full px-6 py-8">
+      <div class="mb-10 flex justify-center">
+        <div
+          class="inline-flex bg-gray-200 dark:bg-gray-800 rounded-xl p-1 shadow-inner"
+          id="age-buttons-container"
+        >
+          <button
+            class="age-btn px-6 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-500 hover:text-gray-700 dark:text-gray-400"
+            data-age="0-3"
+          >
+            0-3 лет
+          </button>
+          <button
+            class="age-btn px-6 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-500 hover:text-gray-700 dark:text-gray-400"
+            data-age="3-7"
+          >
+            3-7 лет
+          </button>
+          <button
+            class="age-btn px-6 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-500 hover:text-gray-700 dark:text-gray-400"
+            data-age="7-12"
+          >
+            7-12 лет
+          </button>
+        </div>
+      </div>
+
+      <article
+        id="story-card"
+        class="bg-white dark:bg-gray-800 p-8 md:p-12 rounded-2xl shadow-xl border border-orange-100 dark:border-gray-700 transition-colors duration-300"
+      >
+        <span
+          class="text-xs font-bold tracking-wider text-orange-500 uppercase mb-2 block"
+          id="current-date"
+        ></span>
+        <h2
+          id="story-title"
+          class="text-3xl md:text-4xl font-serif font-bold mb-6 dark:text-white"
+        >
+          Загрузка...
+        </h2>
+        <div
+          id="story-content"
+          class="text-lg leading-relaxed font-serif text-gray-700 dark:text-gray-300 whitespace-pre-wrap"
+        ></div>
+      </article>
+    </main>
+
+    <footer class="text-center p-6 text-gray-400 text-sm">
+      &copy; 2025 Ежедневная Сказка. Владислав Згонник.
+    </footer>
+
+    <script src="./script.js" type="module"></script>
+  </body>
+</html>
